@@ -1,0 +1,48 @@
+{
+  "name": "teletrabalho",
+  "description": "Escala de teletrabalho total (TTT) como Fabric App: servidores, eventos, intenções de TTT e proposta de escala.",
+  "license": "MIT",
+  "author": "Microsoft",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "template": {
+    "name": "universal-app",
+    "displayName": "✨ Use default template",
+    "description": "A lean React + Vite starter that grows into anything. A built-in capability router reads what you ask for, then enables the right Rayfin services, installs the right modules, and activates the right skills — CRUD apps, functions, charts, or Fabric analytics dashboards.",
+    "hidden": true
+  },
+  "scripts": {
+    "dev": "rayfin dev",
+    "dev:frontend": "bun run --filter @rayfin-app/frontend dev",
+    "build": "bun run --filter @rayfin-app/data build && bun run --filter @rayfin-app/frontend build",
+    "build:fabric": "bun run --filter @rayfin-app/data build && bun run --filter @rayfin-app/frontend build:fabric",
+    "lint": "bun run --filter @rayfin-app/frontend lint",
+    "preview": "bun run --filter @rayfin-app/frontend preview",
+    "test": "bun run --filter @rayfin-app/frontend test",
+    "test:watch": "bun run --filter @rayfin-app/frontend test:watch",
+    "typecheck": "tsc -b",
+    "pack:add": "node scripts/scaffold.mjs",
+    "test:template": "node scripts/run-template-tests.mjs",
+    "rayfin:up": "rayfin up"
+  },
+  "devDependencies": {
+    "@microsoft/rayfin-cli": "^2.0.1",
+    "@microsoft/rayfin-guide": "^2.0.1",
+    "typescript": "~6.0.2"
+  },
+  "rayfinScriptBases": {
+    "build": "bun run --filter @rayfin-app/data build && bun run --filter @rayfin-app/frontend build",
+    "build:fabric": "bun run --filter @rayfin-app/data build && bun run --filter @rayfin-app/frontend build:fabric",
+    "typecheck": "tsc -b"
+  },
+  "rayfinPacks": [
+    "data-modeling"
+  ]
+}

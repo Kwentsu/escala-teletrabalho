@@ -1,0 +1,122 @@
+@import 'tailwindcss';
+
+/*
+ * Visual do app de teletrabalho (era app/globals.css + tailwind.config.js no Next.js, Tailwind 3).
+ * O app é só no tema claro, como o original.
+ */
+
+@theme {
+  /* Cores do app */
+  --color-navy: #1f3a5f;
+  --color-navy-700: #172d4a;
+  --color-navy-100: #dce6f2;
+  --color-navy-50: #edf2f8;
+  --color-ink: #1d2a3a;
+  --color-ink-muted: #5b6878;
+  --color-paper: #f4f6f8;
+  --color-line: #dde3ea;
+
+  --font-sans: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+
+  /* Cores usadas pelas telas de login/erro que vêm do modelo do Fabric */
+  --color-background: #f4f6f8;
+  --color-foreground: #1d2a3a;
+  --color-card: #ffffff;
+  --color-card-foreground: #1d2a3a;
+  --color-primary: #1f3a5f;
+  --color-primary-foreground: #ffffff;
+  --color-muted: #f0f0f0;
+  --color-muted-foreground: #5b6878;
+  --color-accent: #edf2f8;
+  --color-destructive: #c50f1f;
+  --color-border: #dde3ea;
+  --color-ring: #1f3a5f;
+}
+
+:root {
+  --cor-ttt: #22c55e;
+  --cor-parcial: #eab308;
+  --cor-subs: #06b6d4;
+  --cor-evento: #6b7280;
+}
+
+/* Compatibilidade com o Tailwind 3, em que o app foi escrito */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Peças comuns das telas */
+@layer components {
+  .cartao { @apply bg-white rounded-lg border border-line; }
+  .rotulo { @apply block text-sm font-medium mb-1; }
+  .campo {
+    @apply w-full border border-line rounded-md px-3 py-2 bg-white text-sm
+      focus:outline-none focus:ring-2 focus:ring-navy/30 focus:border-navy
+      disabled:bg-paper disabled:text-ink-muted;
+  }
+  .btn-primario {
+    @apply inline-flex items-center justify-center bg-navy text-white px-4 py-2 rounded-md text-sm font-medium
+      hover:bg-navy-700 disabled:opacity-50 disabled:cursor-not-allowed
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2;
+  }
+  .btn-secundario {
+    @apply inline-flex items-center justify-center bg-white text-ink px-4 py-2 rounded-md text-sm border border-line
+      hover:bg-paper disabled:opacity-50
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2;
+  }
+  .btn-perigo {
+    @apply inline-flex items-center justify-center bg-red-600 text-white px-4 py-2 rounded-md text-sm font-medium
+      hover:bg-red-700 disabled:opacity-50
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2;
+  }
+  .link-acao { @apply text-sm font-medium text-navy hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy rounded; }
+
+  .status-ttt { @apply bg-green-100 text-green-700 font-bold; }
+  .status-parcial { @apply bg-yellow-100 text-yellow-700; }
+  .status-subs { @apply bg-cyan-100 text-cyan-700 font-bold; }
+  .status-ferias, .status-evento { @apply bg-gray-100 text-gray-600; }
+  .status-ep { @apply bg-gray-200 text-gray-500 italic; }
+  .status-pedagio { @apply bg-amber-100 text-amber-700 font-medium; }
+  .status-lc, .status-lm, .status-lp { @apply bg-purple-100 text-purple-700; }
+  .status-fc { @apply bg-blue-200 text-blue-800 font-bold; }
+  .status-portaria { @apply bg-blue-100 text-blue-700; }
+  .status-recesso { @apply bg-orange-100 text-orange-700; }
+
+  .status-intencao { @apply bg-orange-100 text-orange-700 font-bold; }
+  .status-negado { @apply bg-red-50 text-red-600 line-through; }
+  .conflito-semana { @apply ring-2 ring-red-500; }
+
+  .grid-cell {
+    @apply block w-full cursor-pointer rounded px-1 py-0.5 text-xs text-center whitespace-nowrap hover:ring-2 hover:ring-navy/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy;
+  }
+
+  /* Faixa da semana atual na grade */
+  .coluna-hoje { @apply bg-navy-50; }
+  th.coluna-hoje { @apply bg-navy text-white; }
+}
